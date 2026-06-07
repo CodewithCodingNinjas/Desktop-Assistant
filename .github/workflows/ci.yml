@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  test:
+    name: lint + unit tests
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: [ "3.10", "3.12" ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install test dependencies
+        # Only the platform-independent deps the unit suite needs. The Windows
+        # runtime deps (pyaudio, pycaw, ...) are intentionally NOT installed here.
+        run: |
+          python -m pip install --upgrade pip
+          pip install scikit-learn joblib pytest
+
+      - name: Byte-compile backend (syntax check)
+        run: |
+          python -m py_compile \
+            src/backend/assistant.py \
+            src/backend/services/agent_service.py \
+            src/backend/services/command_service.py \
+            src/backend/core/config.py \
+            src/backend/core/safety.py \
+            src/backend/core/context.py \
+            src/backend/learning/intent_classifier.py \
+            eval/benchmark.py
+
+      - name: Run unit tests
+        run: pytest tests/ -q
+
+      - name: Evaluation smoke (intent classifier metrics)
+        # Fast subset check that the eval path runs end-to-end; the full
+        # leave-one-out benchmark (eval/benchmark.py) is run on-demand, not in CI.
+        run: |
+          python - <<'PY'
+          import sys; sys.path.insert(0, "src/backend/learning")
+          from intent_classifier import evaluate_dataset
+          texts = ["increase volume","louder","what time is it","current time","hello","hi"]
+          labels = ["volume_up","volume_up","time","time","greeting","greeting"]
+          r = evaluate_dataset(texts, labels)
+          assert 0.0 <= r["accuracy"] <= 1.0
+          print("eval smoke OK:", r["accuracy"], r["macro_f1"])
+          PY

@@ -1,0 +1,106 @@
+{
+  "dataset": {
+    "examples": 247,
+    "intents": 60,
+    "min_per_intent": 2,
+    "max_per_intent": 10
+  },
+  "word_model": {
+    "accuracy": 0.6599,
+    "macro_f1": 0.692,
+    "threshold_sweep": [
+      {
+        "threshold": 0.3,
+        "coverage": 0.3563,
+        "accuracy_on_covered": 0.8864
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.1984,
+        "accuracy_on_covered": 0.898
+      },
+      {
+        "threshold": 0.45,
+        "coverage": 0.166,
+        "accuracy_on_covered": 0.9024
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.1336,
+        "accuracy_on_covered": 0.8788
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.1012,
+        "accuracy_on_covered": 0.92
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.0567,
+        "accuracy_on_covered": 1.0
+      }
+    ]
+  },
+  "char_ablation": {
+    "accuracy": 0.7126,
+    "macro_f1": 0.7306
+  },
+  "top_confusions": [
+    [
+      "brightness_up",
+      "brightness_down",
+      4
+    ],
+    [
+      "volume_up",
+      "volume_down",
+      3
+    ],
+    [
+      "get_volume",
+      "volume_up",
+      3
+    ],
+    [
+      "close_app",
+      "open_app",
+      3
+    ],
+    [
+      "volume_down",
+      "volume_up",
+      2
+    ],
+    [
+      "brightness_down",
+      "brightness_up",
+      2
+    ],
+    [
+      "media_play",
+      "open_app",
+      2
+    ],
+    [
+      "media_previous",
+      "media_next",
+      2
+    ],
+    [
+      "shutdown",
+      "mute",
+      2
+    ],
+    [
+      "wikipedia",
+      "get_volume",
+      2
+    ]
+  ],
+  "latency": {
+    "train_ms": 3013.2,
+    "predict_p50_ms": 1.167,
+    "predict_p95_ms": 2.046,
+    "predict_samples": 2400
+  }
+}

@@ -1,0 +1,25 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+
+# Secrets / local artifacts
+*.key
+.env.*
+!.env.example
+
+# Logs
+*.log
+assistant.log
+
+# Model + learning artifacts (regenerated on first run)
+*.joblib
+training_data.json
+eval/_tmp_model/
+
+# Test / tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
